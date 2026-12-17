@@ -1,0 +1,11 @@
+{
+  "name": "uas-bucket-storage",
+  "version": "1.0.0",
+  "description": "Aplikasi Simulasi Bucket Storage Berbasis Web - UAS Cloud Computing UNPAM",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "author": "Alif Prayogo Pratama Putra (241011700594)",
+  "license": "MIT"
+}

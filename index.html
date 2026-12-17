@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bucket Storage - Cloud Akademik</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="frontend/style.css" />
+</head>
+<body class="bg-white text-gray-800 h-screen flex flex-col overflow-hidden">
+
+  <div class="flex flex-1 overflow-hidden">
+    <!-- SIDEBAR KIRI -->
+    <aside class="w-64 bg-[#f8f9fa] border-r border-gray-200 flex flex-col justify-between p-4">
+      <div>
+        <h1 class="text-lg font-bold text-gray-900 mb-3">Bucket Storage</h1>
+        <button onclick="openModal('modalBucket')" class="w-full bg-[#136f50] hover:bg-[#0e573e] text-white font-medium py-2 px-4 rounded-md text-sm transition mb-4">
+          Buat bucket
+        </button>
+        <ul id="bucketList" class="space-y-1 text-sm"></ul>
+      </div>
+      <div class="text-xs text-gray-500 pt-3 border-t border-gray-200" id="storageSummary">
+        Total terpakai: 0 B di 0 bucket
+      </div>
+    </aside>
+
+    <!-- KONTEN UTAMA KANAN -->
+    <main class="flex-1 flex flex-col p-6 overflow-y-auto bg-white">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div class="flex items-center flex-wrap gap-1.5 text-base font-semibold text-[#136f50]" id="breadcrumb">
+          <span>Pilih atau buat bucket</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input type="text" id="searchInput" oninput="renderContent()" placeholder="Cari nama..."
+            class="border border-gray-300 rounded-md px-3 py-1.5 text-sm focus:outline-none focus:border-[#136f50] w-56" />
+
+          <button onclick="openModal('modalFolder')" id="btnNewFolder"
+            class="border border-gray-300 hover:bg-gray-100 text-gray-700 px-3 py-1.5 rounded-md text-sm font-medium transition">
+            Folder baru
+          </button>
+
+          <label for="fileInput" id="btnUpload"
+            class="bg-[#136f50] hover:bg-[#0e573e] text-white px-3 py-1.5 rounded-md text-sm font-medium cursor-pointer transition">
+            Unggah file
+          </label>
+          <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" class="hidden" onchange="handleFiles(this.files)" />
+
+          <button onclick="deleteCurrentBucket()" id="btnDeleteBucket"
+            class="border border-red-200 hover:bg-red-50 text-red-600 px-3 py-1.5 rounded-md text-sm font-medium transition">
+            Hapus bucket
+          </button>
+        </div>
+      </div>
+
+      <div id="dropZone"
+        class="border border-dashed border-gray-300 bg-[#fafafa] rounded-lg p-4 text-center text-sm text-gray-500 mb-4 transition cursor-pointer"
+        onclick="document.getElementById('fileInput').click()">
+        Seret file ke sini untuk mengunggah ke <strong id="dropTargetText">-</strong>
+      </div>
+
+      <div id="contentArea" class="flex-1 border border-gray-200 rounded-lg bg-[#fcfcfc] p-4 overflow-y-auto">
+        <div class="h-full flex items-center justify-center text-sm text-gray-400">
+          Folder ini kosong. Unggah file atau buat folder baru.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL BUAT BUCKET -->
+  <div id="modalBucket" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-5 w-96 shadow-lg">
+      <h2 class="text-base font-bold mb-3">Buat Bucket Baru</h2>
+      <input type="text" id="inputBucketName" placeholder="contoh: bucket-akademik"
+        class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm mb-4 focus:outline-none focus:border-[#136f50]" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('modalBucket')" class="px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100 rounded-md">Batal</button>
+        <button onclick="createBucket()" class="px-4 py-1.5 text-sm bg-[#136f50] text-white rounded-md hover:bg-[#0e573e]">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL BUAT FOLDER -->
+  <div id="modalFolder" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-5 w-96 shadow-lg">
+      <h2 class="text-base font-bold mb-3">Buat Folder Baru</h2>
+      <p class="text-xs text-gray-500 mb-2">Lokasi: <span id="modalFolderLocation" class="font-semibold text-[#136f50]">-</span></p>
+      <input type="text" id="inputFolderName" placeholder="contoh: Data_Mahasiswa"
+        class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm mb-4 focus:outline-none focus:border-[#136f50]" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('modalFolder')" class="px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100 rounded-md">Batal</button>
+        <button onclick="createFolder()" class="px-4 py-1.5 text-sm bg-[#136f50] text-white rounded-md hover:bg-[#0e573e]">Buat</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="backend/storage.js"></script>
+  <script src="frontend/app.js"></script>
+</body>
+</html>
